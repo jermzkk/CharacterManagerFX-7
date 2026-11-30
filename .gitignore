@@ -1,3 +1,8 @@
-target/        # hasil build Maven, jangan di-commit
-.vscode/       # setelan lokal VS Code
-*.class        # bytecode hasil kompilasi
+# hasil build Maven
+target/
+
+# setelan lokal VS Code
+.vscode/
+
+# bytecode hasil kompilasi
+*.class
