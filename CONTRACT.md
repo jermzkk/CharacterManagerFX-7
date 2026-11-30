@@ -1,12 +1,68 @@
-## 1. Model (milik: [Nama Lengkap Kamu] / @jermzkk)
-Package: `com.unpri.charactermanager.model`
 
-* **Aturan umum:** Kelas pada package `model` murni Java standar (`java.*`) tanpa `import javafx.*` atau `javax.swing.*`, dan mempertahankan aturan bisnis dari v0.6.
-* **`CharacterType` (enum):** `WARRIOR`, `MAGE`, `ARCHER`, `ROGUE`.
-* **`Character`:**
-  * Constructor: `Character(String name, CharacterType type)` dan `Character(String name, CharacterType type, int level, int mana)`.
-  * Validasi: nama wajib diisi, tipe wajib dipilih, level `1..99` (`MAGE` maksimal level `60`), mana tidak boleh negatif; `hitPoints` dan `attackPower` dihitung otomatis dari level.
-  * Getter/Setter utama: `getName()`, `getType()`, `getLevel()`, `setLevel(int)`, `getHitPoints()`, `getAttackPower()`, `getMana()`, `setMana(int)`, `isAlive()`, `setAlive(boolean)`, `getTotalCharacterCreated()`.
-* **`CharacterManager`:**
-  * Konstanta: `MAX_ROSTER_CAPACITY = 12`.
-  * Method utama: `addCharacter(Character)`, `isNameTaken(String)`, `findByName(String)`, `removeCharacter(String)`, `getAllCharacters()`, `getTotalCharacters()`, `getAverageLevel()` (mengembalikan `0.0` saat daftar kosong), `findByType(CharacterType)`, `getCombatReadyCasters(int)`.
+# CONTRACT — Character Manager v0.7
+
+## 1. Model (milik: [Yeremia(jermzkk)])
+Package: com.unpri.charactermanager.model
+
+| Class            | Anggota yang dipakai Controller                          |
+|------------------|----------------------------------------------------------|
+| Character        | new Character(name, type, level) -> IllegalArgumentException |
+|                  | jika nama kosong / type null / level di luar 1-99        |
+|                  | getName(), getType(), getLevel(), getHitPoints(),        |
+|                  | getAttackPower()                                         |
+| CharacterType    | enum (sama persis dengan v0.6)                           |
+| CharacterManager | boolean addCharacter(Character)  (false jika duplikat)   |
+|                  | ArrayList getAllCharacters()  (salinan)                  |
+|                  | int getTotalCharacters()                                 |
+|                  | boolean isNameTaken(String)                              |
+|                  | double getAverageLevel()  (0 bila kosong)                |
+
+Kebutuhan Controller -> method Model (hanya ini yang dipakai):
+
+| Kebutuhan                    | Method                              |
+|------------------------------|-------------------------------------|
+| Tolak nama dobel             | isNameTaken(name)                   |
+| Buat karakter dari input     | new Character(name, type, level)    |
+| Simpan                       | addCharacter(c)                     |
+| Gambar kartu                 | getAllCharacters() + getter Character |
+| Bar status: jumlah           | getTotalCharacters()                |
+| Bar status: rata-rata level  | getAverageLevel()                   |
+
+Aturan: model TIDAK mengimpor javafx.* maupun javax.swing.*.
+Model v0.6 tidak diubah, kecuali menambah getAverageLevel() bila belum ada.
+
+## 2. View / FXML (milik: [Hafiz (alfizh23)])
+Berkas: src/main/resources/com/unpri/charactermanager/view/CharacterView.fxml
+fx:controller = com.unpri.charactermanager.view.CharacterController
+
+| fx:id          | Tipe node  | Fungsi                                  |
+|----------------|------------|-----------------------------------------|
+| nameField      | TextField  | Input nama (onAction = #handleSave)     |
+| typeCombo      | ComboBox   | Pilihan CharacterType                   |
+| levelSpinner   | Spinner    | Input level                             |
+| messageLabel   | Label      | Pesan error / sukses                    |
+| cardsBox       | VBox       | Wadah kartu karakter                    |
+| countLabel     | Label      | Jumlah karakter                         |
+| avgLevelLabel  | Label      | Rata-rata level                         |
+| statusLabel    | Label      | Ringkasan status di bar bawah           |
+
+| Tombol | onAction       |
+|--------|----------------|
+| Simpan | #handleSave    |
+| Reset  | #handleReset   |
+
+## 3. Controller (milik: [Trisman (Ephaproditus)])
+Class: com.unpri.charactermanager.view.CharacterController
+
+| Method                           | Keterangan                                   |
+|----------------------------------|----------------------------------------------|
+|----------------------------------|----------------------------------------------|
+| initialize()                     | Isi typeCombo, atur Spinner                  |
+| setManager(CharacterManager)     | Dipanggil oleh CharacterManagerApp           |
+| handleSave()                     | Baca input -> Model -> refreshList()         |
+| handleReset()                    | Kosongkan input dan pesan                    |
+| refreshList()                    | Bangun ulang kartu + countLabel + avgLevelLabel |
+
+## 4. Aturan Perubahan
+- Mengubah nama fx:id / method WAJIB lewat PR yang di-approve ketiga anggota.
+- PR yang mengubah kontrak diberi label "contract".
