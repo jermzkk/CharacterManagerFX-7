@@ -1,3 +1,4 @@
+
 # CONTRACT — Character Manager v0.7
 
 ## 1. Model (milik: [Yeremia(jermzkk)])
@@ -11,12 +12,13 @@ Package: com.unpri.charactermanager.model
 |                  | getAttackPower()                                         |
 | CharacterType    | enum (sama persis dengan v0.6)                           |
 | CharacterManager | boolean addCharacter(Character)  (false jika duplikat)   |
-|                  | ArrayList getAllCharacters()  (salinan)       |
+|                  | ArrayList getAllCharacters()  (salinan)                  |
 |                  | int getTotalCharacters()                                 |
 |                  | boolean isNameTaken(String)                              |
 |                  | double getAverageLevel()  (0 bila kosong)                |
 
 Kebutuhan Controller -> method Model (hanya ini yang dipakai):
+
 | Kebutuhan                    | Method                              |
 |------------------------------|-------------------------------------|
 | Tolak nama dobel             | isNameTaken(name)                   |
@@ -53,6 +55,7 @@ fx:controller = com.unpri.charactermanager.view.CharacterController
 Class: com.unpri.charactermanager.view.CharacterController
 
 | Method                           | Keterangan                                   |
+|----------------------------------|----------------------------------------------|
 |----------------------------------|----------------------------------------------|
 | initialize()                     | Isi typeCombo, atur Spinner                  |
 | setManager(CharacterManager)     | Dipanggil oleh CharacterManagerApp           |
